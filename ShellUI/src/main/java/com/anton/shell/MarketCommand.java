@@ -1,23 +1,16 @@
 package com.anton.shell;
 
 import com.anton.core.model.Market;
-import com.anton.core.model.MarketEntry;
-import com.anton.core.model.Pokemon;
 import com.anton.dto.PokemonStock;
 import com.anton.market.service.MarketService;
-import com.anton.market.service.PokemonService;
-import com.anton.market.service.PokemonTradingService;
+import com.anton.trading.service.PokemonTradingService;
 import com.anton.ui.TextUIInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
 import org.springframework.shell.standard.ShellOption;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.NoSuchElementException;
-import java.util.stream.Collectors;
-import java.util.stream.StreamSupport;
 
 @ShellComponent
 @RequiredArgsConstructor

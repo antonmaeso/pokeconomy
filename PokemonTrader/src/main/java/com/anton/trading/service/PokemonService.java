@@ -1,4 +1,4 @@
-package com.anton.market.service;
+package com.anton.trading.service;
 
 import com.anton.core.model.Pokemon;
 import com.anton.core.repository.PokemonRepository;

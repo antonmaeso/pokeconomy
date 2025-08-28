@@ -45,3 +45,9 @@
 1756384532826:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 10
 1756384541313:view-portfolio
 1756384550451:available-stocks-for-a-market --name Kanto_Market
+1756409739734:login Anton1
+1756409748991:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 10
+1756409800125:login Anton1
+1756409810979:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 10
+1756410065573:login Anton1
+1756410071463:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 10

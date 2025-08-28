@@ -21,6 +21,7 @@
 		<module>Market</module>
 		<module>Core</module>
 		<module>UserManagement</module>
+		<module>PokemonTrader</module>
 	</modules>
 
 	<properties>

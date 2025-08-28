@@ -1,4 +1,4 @@
-package com.anton.market.service;
+package com.anton.trading.service;
 
 public interface TradingService
 {

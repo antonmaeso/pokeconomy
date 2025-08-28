@@ -1,4 +1,4 @@
-package com.anton.market.service;
+package com.anton.trading.service;
 
 import com.anton.core.model.Market;
 import com.anton.core.model.MarketEntry;
@@ -7,6 +7,8 @@ import com.anton.core.model.Portfolio;
 import com.anton.core.model.PortfolioEntry;
 import com.anton.core.repository.MarketRepository;
 import com.anton.dto.PokemonStock;
+import com.anton.market.service.MarketEntryService;
+import com.anton.market.service.MarketService;
 import com.anton.portfolio.service.PortfolioEntryServiceInterface;
 import com.anton.portfolio.service.PortfolioServiceInterface;
 import lombok.RequiredArgsConstructor;

@@ -1,13 +1,12 @@
 package com.anton.config;
 
-//import com.anton.model.Pokemon;
-//import com.anton.repository.PokemonRepository;
+
 import com.anton.core.model.Market;
 import com.anton.core.model.Pokemon;
-import com.anton.core.repository.MarketRepository;
 import com.anton.core.repository.PokemonRepository;
 import com.anton.market.service.MarketEntryService;
 import com.anton.market.service.MarketService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,6 +15,7 @@ import org.springframework.core.annotation.Order;
 import static org.springframework.core.Ordered.HIGHEST_PRECEDENCE;
 
 @Configuration
+@Slf4j
 public class DataInitializer {
 
     @Bean
@@ -25,8 +25,7 @@ public class DataInitializer {
         return args -> {
             // Initialize Pokemon if needed
             if (pokemonRepository.count() == 0) {
-                System.out.println("Initializing database with sample Pokemon data...");
-
+                log.info("Initializing Pokemon");
                 // Add some sample Pokemon
                 Pokemon pikachu = new Pokemon("Pikachu", "Electric", 25);
                 Pokemon charizard = new Pokemon("Charizard", "Fire/Flying", 36);
@@ -49,13 +48,12 @@ public class DataInitializer {
                 marketEntryService.populateMarket(market, mewtwo.getId(), 5);
 
 
-                System.out.println("Sample Pokemon data initialized successfully!");
-
+                log.info("Initialized Pokemon");
 
 
 
             } else {
-                System.out.println("Database already contains data, skipping initialization.");
+                log.info("Pokemon already initialized");
             }
         };
     }

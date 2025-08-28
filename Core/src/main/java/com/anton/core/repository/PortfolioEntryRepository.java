@@ -12,4 +12,6 @@ import java.util.Optional;
 public interface PortfolioEntryRepository extends JpaRepository<PortfolioEntry, Long>
 {
     List<PortfolioEntry> findByPortfolio(Portfolio portfolio);
+
+    Optional<PortfolioEntry> getPortfolioEntriesByPortfolioAndItemKey(Portfolio portfolio, Long itemKey);
 }
