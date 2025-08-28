@@ -20,9 +20,14 @@ public class Portfolio
     @jakarta.persistence.Id
     @jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private Long id;
+
     private Long userId;
 
-    @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<PortfolioEntry> entries = new HashSet<>();
+//    @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private Set<PortfolioEntry> entries = new HashSet<>();
+
+    public Portfolio (Long userId) {
+        this.userId = userId;
+    }
 
 }

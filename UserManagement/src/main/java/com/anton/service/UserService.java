@@ -14,6 +14,9 @@ public class UserService
     private final UserRepository userRepository;
 
     public User createUser(String username){
+        if(userRepository.findByUsername(username).isPresent()){
+            throw new UserLoginException("User already exists: " + username);
+        }
         User user = new User(username);
         userRepository.save(user);
         return user;

@@ -17,4 +17,12 @@ public class PokemonService
         return pokemonRepository.findById(id)
             .orElseThrow(() -> new RuntimeException("Pokemon not found: " + id));
     }
+
+    public Pokemon getPokemonByName(String name)
+    {
+        return pokemonRepository.findAll().stream()
+            .filter(p -> p.getName().equalsIgnoreCase(name))
+            .findFirst()
+            .orElseThrow(() -> new RuntimeException("Pokemon not found: " + name));
+    }
 }

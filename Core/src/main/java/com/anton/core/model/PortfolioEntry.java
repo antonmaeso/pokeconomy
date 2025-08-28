@@ -26,9 +26,15 @@ public class PortfolioEntry {
     private Portfolio portfolio;
 
     @Column(name = "item_key", nullable = false, length = 200)
-    private String itemKey;
+    private long itemKey;
 
     @Column(name = "quantity", nullable = false)
-    private long quantity;
+    private int quantity;
+
+    public PortfolioEntry(Portfolio portfolio, long itemKey, int quantity) {
+        this.portfolio = portfolio;
+        this.itemKey = itemKey;
+        this.quantity = quantity;
+    }
 }
 

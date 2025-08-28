@@ -28,17 +28,17 @@ public class DataInitializer {
                 System.out.println("Initializing database with sample Pokemon data...");
 
                 // Add some sample Pokemon
-                Pokemon pikachu = new Pokemon("Pikachu", "Electric", 25, 1000.0);
-                Pokemon charizard = new Pokemon("Charizard", "Fire/Flying", 36, 1500.0);
-                Pokemon bulbasaur = new Pokemon("Bulbasaur", "Grass/Poison", 5, 500.0);
-                Pokemon squrtle = new Pokemon("Squirtle", "Water", 5, 500.0);
-                Pokemon Mewtwo = new Pokemon("Mewtwo", "Psychic", 70, 5000.0);
+                Pokemon pikachu = new Pokemon("Pikachu", "Electric", 25);
+                Pokemon charizard = new Pokemon("Charizard", "Fire/Flying", 36);
+                Pokemon bulbasaur = new Pokemon("Bulbasaur", "Grass/Poison", 5);
+                Pokemon squrtle = new Pokemon("Squirtle", "Water", 5);
+                Pokemon mewtwo = new Pokemon("Mewtwo", "Psychic", 70);
 
                 pokemonRepository.save(pikachu);
                 pokemonRepository.save(charizard);
                 pokemonRepository.save(bulbasaur);
                 pokemonRepository.save(squrtle);
-                pokemonRepository.save(Mewtwo);
+                pokemonRepository.save(mewtwo);
 
                 Market market = marketService.createMarket(new Market("Kanto_Market"));
 
@@ -46,7 +46,7 @@ public class DataInitializer {
                 marketEntryService.populateMarket(market, charizard.getId(), 50);
                 marketEntryService.populateMarket(market, bulbasaur.getId(), 200);
                 marketEntryService.populateMarket(market, squrtle.getId(), 200);
-                marketEntryService.populateMarket(market, Mewtwo.getId(), 5);
+                marketEntryService.populateMarket(market, mewtwo.getId(), 5);
 
 
                 System.out.println("Sample Pokemon data initialized successfully!");

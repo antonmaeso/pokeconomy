@@ -26,8 +26,8 @@ public class Market {
 
     private String name;
 
-    @OneToMany(mappedBy = "market", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Set<MarketEntry> entries = new HashSet<>();
+//    @OneToMany(mappedBy = "market", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private Set<MarketEntry> entries = new HashSet<>();
 
     public Market (String name) {
         this.name = name;

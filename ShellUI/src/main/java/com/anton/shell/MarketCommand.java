@@ -3,9 +3,11 @@ package com.anton.shell;
 import com.anton.core.model.Market;
 import com.anton.core.model.MarketEntry;
 import com.anton.core.model.Pokemon;
+import com.anton.dto.PokemonStock;
 import com.anton.market.service.MarketService;
 import com.anton.market.service.PokemonService;
 import com.anton.market.service.PokemonTradingService;
+import com.anton.ui.TextUI;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
@@ -24,29 +26,40 @@ public class MarketCommand
 
     private final MarketService marketService;
     private final PokemonTradingService pokemonTradingService;
+    private final TextUI textUI;
 
     @ShellMethod(key = "list-markets", value = "list all available markets")
-    public List<String> listMarkets()
+    public String listMarkets()
     {
-        return marketService.listMarkets().stream().map(Market::getName).toList();
+        return textUI.list(
+            marketService.listMarkets(),
+            Market::getName,
+            "Markets",
+            "No markets available.");
     }
 
     @ShellMethod(key = "available-stocks-for-a-market", value = "list all available stocks in the market")
     public String availableStocksForMarket(@ShellOption String name)
     {
-        String result = pokemonTradingService.availableStocksForMarket(name);
-        return result.isEmpty() ? "No available stocks in market: " + name : result;
+        List<PokemonStock> result = pokemonTradingService.availableStocksForMarket(name);
+        return textUI.list(
+            result,
+            ps -> String.format("Pokemon: %s (ID: %d), Quantity: %d", ps.pokemon().getName(), ps.pokemon().getId(), ps.quantity()),
+            "Available Stocks in Market: " + name,
+            "No available stocks in this market."
+            );
     }
 
-    @ShellMethod(key = "buy-pokemon", value = "buy a pokemon from the market")
-    public String buyPokemon(@ShellOption String marketName, @ShellOption String name, @ShellOption int quantity)
+    @ShellMethod(key = "buy-pokemon", value = "buy an item from the market")
+    public String buyPokemon(@ShellOption String marketName, @ShellOption String itemName, @ShellOption int quantity)
     {
-        // check if market has enough quantity of pokemon
-        // check if user has enough money
-        // remove quantity of pokemon from market
-        // add quantity of pokemon to user portfolio
 
-        return "Bought " + quantity + " of Pokemon ID " + name + " from market " + marketName;
+        PokemonStock stock = pokemonTradingService.buyItemFromMarket(marketName, itemName, quantity);
+        return textUI.success("Successfully bought %d of %s (ID: %d) from market %s.",
+            stock.quantity(),
+            stock.pokemon().getName(),
+            stock.pokemon().getId(),
+            marketName);
     }
 
 }

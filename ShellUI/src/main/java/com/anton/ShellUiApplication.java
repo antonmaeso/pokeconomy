@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 @SpringBootApplication(scanBasePackages = "com.anton")
 @EnableJpaRepositories(basePackages = "com.anton.core.repository")
 @EntityScan(basePackages = "com.anton.core.model")
+@Import({UserManagement.class, MarketApplication.class, PortfolioApplication.class})
 public class ShellUiApplication {
 
 	public static void main(String[] args) {

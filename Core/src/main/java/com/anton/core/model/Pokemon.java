@@ -21,14 +21,17 @@ public class Pokemon {
     private String name;
     private String type;
     private Integer level;
-    private Double price;
 
     private long location;
     
-    public Pokemon(String name, String type, Integer level, Double price) {
+    public Pokemon(String name, String type, Integer level) {
         this.name = name;
         this.type = type;
         this.level = level;
-        this.price = price;
+    }
+
+    public String toString()
+    {
+        return "Pokemon{id=" + id + ", name=" + name + ", type=" + type + ", level=" + level + "}";
     }
 }

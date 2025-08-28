@@ -16,3 +16,32 @@
 1756321437469:stacktrace
 1756322016973:available-stocks-for-a-market --name Kanto_Market
 1756323698350:help
+1756334560670:list-markets
+1756335441673:available-stocks-for-a-market --name Kanto_Market
+1756370855817:view-portfolio
+1756371122984:create-user Anton
+1756371158814:view-portfolio
+1756380835720:create-user Anton
+1756380845670:view-portfolio
+1756380917252:create-user Anton1
+1756380923292:view-portfolio
+1756380968164:create-user Anton1
+1756380988055:login Anton1
+1756381001997:view-portfolio
+1756381659734:login Anton1
+1756381667644:create-portfolio
+1756381683810:available-stocks-for-a-market --name Kanto_Market
+1756381780613:buy-pokemon --marketName Kanto_Market --itemName Pikachu --quantity 50
+1756381793954:stacktrace
+1756382445860:login Anton1
+1756382452797:buy-pokemon --marketName Kanto_Market --itemName Pikachu --quantity 50
+1756382460720:view-portfolio
+1756382887377:stacktrace
+1756383456843:login Anton1
+1756383463785:view-portfolio
+1756384480704:login Anton1
+1756384490440:view-portfolio
+1756384501116:available-stocks-for-a-market --name Kanto_Market
+1756384532826:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 10
+1756384541313:view-portfolio
+1756384550451:available-stocks-for-a-market --name Kanto_Market

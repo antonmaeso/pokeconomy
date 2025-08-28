@@ -10,4 +10,6 @@ import java.util.List;
 @Repository
 public interface MarketEntryRepository extends JpaRepository<MarketEntry, Long> {
     List<MarketEntry> findByMarket(Market market);
+
+    List<MarketEntry> findByMarketAndId(Market market, Long id);
 }

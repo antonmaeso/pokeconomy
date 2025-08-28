@@ -1,7 +1,6 @@
 package com.anton.market.service;
 
 import com.anton.core.model.Market;
-import com.anton.core.model.MarketEntry;
 import com.anton.core.repository.MarketRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,9 +16,6 @@ public class MarketService
 
     private final MarketRepository marketRepository;
 
-    private final MarketEntryService marketEntryService;
-
-
     public Market createMarket( Market market )
     {
         return marketRepository.save(market);
@@ -29,4 +25,10 @@ public class MarketService
         return marketRepository.findAll();
     }
 
+    public Market getMarketByName(String name) {
+        return Optional.ofNullable(marketRepository.findByName(name))
+            .filter(list -> !list.isEmpty())
+            .map(list -> list.get(0))
+            .orElseThrow(() -> new NoSuchElementException("No market found with name: " + name));
+    }
 }

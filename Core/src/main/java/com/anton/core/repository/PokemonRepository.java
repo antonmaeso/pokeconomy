@@ -8,9 +8,5 @@ import java.util.List;
 
 @Repository
 public interface PokemonRepository extends JpaRepository<Pokemon, Long> {
-    
-    // Custom query methods
-    List<Pokemon> findByType(String type);
-    List<Pokemon> findByLevelGreaterThanEqual(Integer level);
-    List<Pokemon> findByPriceLessThanEqual(Double price);
+
 }
