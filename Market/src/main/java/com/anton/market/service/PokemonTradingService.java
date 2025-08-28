@@ -1,6 +1,5 @@
 package com.anton.market.service;
 
-import com.anton.core.auth.CurrentSession;
 import com.anton.core.model.Market;
 import com.anton.core.model.MarketEntry;
 import com.anton.core.model.Pokemon;
@@ -8,8 +7,8 @@ import com.anton.core.model.Portfolio;
 import com.anton.core.model.PortfolioEntry;
 import com.anton.core.repository.MarketRepository;
 import com.anton.dto.PokemonStock;
-import com.anton.portfolio.service.PortfolioEntryService;
-import com.anton.portfolio.service.PortfolioService;
+import com.anton.portfolio.service.PortfolioEntryServiceInterface;
+import com.anton.portfolio.service.PortfolioServiceInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -28,8 +27,8 @@ public class PokemonTradingService implements TradingService
     private final MarketRepository marketRepository;
     private final MarketService marketService;
     private final MarketEntryService marketEntryService;
-    private final PortfolioService portfolioService;
-    private final PortfolioEntryService portfolioEntryService;
+    private final PortfolioServiceInterface portfolioService;
+    private final PortfolioEntryServiceInterface portfolioEntryService;
 
     public PokemonStock buyItemFromMarket(String marketName, String itemName, int quantity)
     {

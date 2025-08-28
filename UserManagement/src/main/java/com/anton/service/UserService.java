@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class UserService
+public class UserService implements UserServiceInterface
 {
 
     private final UserRepository userRepository;

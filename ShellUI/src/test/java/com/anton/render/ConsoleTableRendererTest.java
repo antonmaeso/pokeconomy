@@ -1,7 +1,6 @@
 package com.anton.render;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
@@ -29,11 +28,11 @@ class ConsoleTableRendererTest {
         String expected = 
             "Available stocks\n" +
             "Pokemon    Quantity\n" +
-            "--------  --------\n" +
+            "---------  --------\n" +
             "Pikachu    10\n" +
             "Charizard  5\n" +
             "Bulbasaur  8";
-        
+
         assertThat(result).isEqualTo(expected);
     }
 
@@ -89,7 +88,7 @@ class ConsoleTableRendererTest {
             "Available stocks\n" +
             "Pikachu    10\n" +
             "Charizard  5";
-        
+
         assertThat(result).isEqualTo(expected);
     }
 }

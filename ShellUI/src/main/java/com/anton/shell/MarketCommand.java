@@ -7,7 +7,7 @@ import com.anton.dto.PokemonStock;
 import com.anton.market.service.MarketService;
 import com.anton.market.service.PokemonService;
 import com.anton.market.service.PokemonTradingService;
-import com.anton.ui.TextUI;
+import com.anton.ui.TextUIInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
@@ -26,7 +26,7 @@ public class MarketCommand
 
     private final MarketService marketService;
     private final PokemonTradingService pokemonTradingService;
-    private final TextUI textUI;
+    private final TextUIInterface textUI;
 
     @ShellMethod(key = "list-markets", value = "list all available markets")
     public String listMarkets()

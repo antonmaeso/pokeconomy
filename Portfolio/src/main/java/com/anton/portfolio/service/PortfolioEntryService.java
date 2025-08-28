@@ -10,16 +10,18 @@ import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class PortfolioEntryService
+public class PortfolioEntryService implements PortfolioEntryServiceInterface
 {
     private final PortfolioEntryRepository portfolioEntryRepository;
 
-    public void addToPortfolio(Portfolio portfolio, Long id, int quantity) {
+    public void addToPortfolio(Portfolio portfolio, Long id, int quantity)
+    {
         PortfolioEntry entry = new PortfolioEntry(portfolio, id, quantity);
         portfolioEntryRepository.save(entry);
     }
 
-    public List<PortfolioEntry> getPortfolioEntries(Portfolio portfolio) {
+    public List<PortfolioEntry> getPortfolioEntries(Portfolio portfolio)
+    {
         return portfolioEntryRepository.findByPortfolio(portfolio);
     }
 }

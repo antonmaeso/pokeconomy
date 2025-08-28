@@ -17,27 +17,28 @@
 
   <modules>
     <module>ShellUI</module>
+		<module>Portfolio</module>
 		<module>Market</module>
 		<module>Core</module>
-		<module>Portfolio</module>
 		<module>UserManagement</module>
 	</modules>
 
 	<properties>
 		<java.version>17</java.version>
 		<spring-shell.version>3.4.1</spring-shell.version>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
 	</properties>
 	<dependencies>
+		<!-- Common dependencies -->
 		<dependency>
 			<groupId>org.springframework.shell</groupId>
 			<artifactId>spring-shell-starter</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>com.h2database</groupId>
 			<artifactId>h2</artifactId>
@@ -61,12 +62,55 @@
 	</dependencies>
 	<dependencyManagement>
 		<dependencies>
+			<!-- Import Spring Shell BOM -->
 			<dependency>
 				<groupId>org.springframework.shell</groupId>
 				<artifactId>spring-shell-dependencies</artifactId>
 				<version>${spring-shell.version}</version>
 				<type>pom</type>
 				<scope>import</scope>
+			</dependency>
+
+			<!-- Common dependencies -->
+			<!-- Spring Boot dependencies are managed by the parent Spring Boot starter -->
+			<dependency>
+				<groupId>com.h2database</groupId>
+				<artifactId>h2</artifactId>
+				<version>2.2.224</version>
+				<scope>runtime</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.projectlombok</groupId>
+				<artifactId>lombok</artifactId>
+				<version>1.18.30</version>
+				<optional>true</optional>
+			</dependency>
+
+			<!-- Module dependencies -->
+			<dependency>
+				<groupId>com.anton</groupId>
+				<artifactId>Core</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.anton</groupId>
+				<artifactId>Market</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.anton</groupId>
+				<artifactId>Portfolio</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.anton</groupId>
+				<artifactId>UserManagement</artifactId>
+				<version>${project.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>com.anton</groupId>
+				<artifactId>ShellUI</artifactId>
+				<version>${project.version}</version>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>

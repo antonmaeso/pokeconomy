@@ -12,7 +12,7 @@ import java.util.function.Function;
 
 @Component
 @RequiredArgsConstructor
-public class TextUI {
+public class TextUI implements TextUIInterface {
     private final MessageRender messages;
     private final ListRenderer lists;
     private final TableRenderer tables;

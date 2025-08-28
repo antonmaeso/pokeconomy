@@ -4,8 +4,8 @@ import com.anton.core.auth.CurrentSession;
 import com.anton.core.auth.Session;
 import com.anton.core.mapper.user.UserToSession;
 import com.anton.core.model.User;
-import com.anton.service.UserService;
-import com.anton.ui.TextUI;
+import com.anton.service.UserServiceInterface;
+import com.anton.ui.TextUIInterface;
 import lombok.RequiredArgsConstructor;
 import org.springframework.shell.standard.ShellComponent;
 import org.springframework.shell.standard.ShellMethod;
@@ -17,9 +17,9 @@ public class UserCommand
 {
 
     private final CurrentSession currentSession;
-    private final UserService userService;
+    private final UserServiceInterface userService;
     private final UserToSession userToSession;
-    private final TextUI textUI;
+    private final TextUIInterface textUI;
 
 
     @ShellMethod(key = "create-user", value = "Create a new user and log in")

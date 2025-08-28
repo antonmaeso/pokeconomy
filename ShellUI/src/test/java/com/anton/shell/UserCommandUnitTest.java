@@ -10,7 +10,8 @@ import com.anton.core.auth.CurrentSession;
 import com.anton.core.auth.Session;
 import com.anton.core.mapper.user.UserToSession;
 import com.anton.core.model.User;
-import com.anton.service.UserService;
+import com.anton.service.UserServiceInterface;
+import com.anton.ui.TextUIInterface;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
@@ -21,7 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class UserCommandUnitTest {
 
     @Mock
-    private UserService userService;
+    private UserServiceInterface userService;
 
     @Mock
     private UserToSession userToSession;
@@ -29,6 +30,8 @@ class UserCommandUnitTest {
     @Mock
     private CurrentSession currentSession;
 
+    @Mock
+    private TextUIInterface textUI;
 
     @Test
     void createUser_createsUser_mapsToSession_setsCurrentSession_returnsSuccessMessage() {
@@ -38,8 +41,9 @@ class UserCommandUnitTest {
 
         when(userService.createUser("ash")).thenReturn(returnedUser);
         when(userToSession.map(returnedUser)).thenReturn(mappedSession);
+        when(textUI.success("User %s created and logged in successfully.", "ash")).thenReturn("User ash created and logged in successfully.");
 
-        UserCommand cmd = new UserCommand(currentSession, userService, userToSession);
+        UserCommand cmd = new UserCommand(currentSession, userService, userToSession, textUI);
 
         String result = cmd.createUser("ash");
 
@@ -59,8 +63,9 @@ class UserCommandUnitTest {
 
         when(userService.get("ash")).thenReturn(returnedUser);
         when(userToSession.map(returnedUser)).thenReturn(mappedSession);
+        when(textUI.success("User %s logged in successfully.", "ash")).thenReturn("User ash logged in successfully.");
 
-        UserCommand cmd = new UserCommand(currentSession, userService, userToSession);
+        UserCommand cmd = new UserCommand(currentSession, userService, userToSession, textUI);
 
         String result = cmd.login("ash");
 
@@ -76,7 +81,7 @@ class UserCommandUnitTest {
     void login_userNotFound_throwsRuntimeException() {
         when(userService.get("ash")).thenThrow(new RuntimeException("User not found: ash"));
 
-        UserCommand cmd = new UserCommand(currentSession, userService, userToSession);
+        UserCommand cmd = new UserCommand(currentSession, userService, userToSession, textUI);
 
         RuntimeException ex = assertThrows(RuntimeException.class, () -> {
             cmd.login("ash");
