@@ -4,6 +4,7 @@ import com.anton.core.auth.CurrentSession;
 import com.anton.core.model.Portfolio;
 import com.anton.core.repository.PortfolioRepository;
 import com.anton.core.repository.UserRepository;
+import com.anton.exception.PortfolioNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,7 +23,7 @@ public class PortfolioService implements PortfolioServiceInterface
         String username = currentSession.require().username();
         return userRepository.findByUsername(username)
             .flatMap(user -> portfolioRepository.findByUserId(user.getId()))
-            .orElseThrow(() -> new RuntimeException("Portfolio not found for user: " + username));
+            .orElseThrow(() -> new PortfolioNotFoundException("Portfolio not found for user: " + username));
     }
 
     public Portfolio createPortfolioForUser(Long userId)

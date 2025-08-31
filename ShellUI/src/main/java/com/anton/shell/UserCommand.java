@@ -7,11 +7,9 @@ import com.anton.core.model.User;
 import com.anton.service.UserServiceInterface;
 import com.anton.ui.TextUIInterface;
 import lombok.RequiredArgsConstructor;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.command.annotation.Command;
 
-@ShellComponent
+@Command(group = "user", description = "Commands to interact with the user")
 @RequiredArgsConstructor
 public class UserCommand
 {
@@ -21,17 +19,18 @@ public class UserCommand
     private final UserToSession userToSession;
     private final TextUIInterface textUI;
 
-
-    @ShellMethod(key = "create-user", value = "Create a new user and log in")
-    public String createUser(@ShellOption String username) {
+    @Command(command = "create-user", description = "Create a new user and log in")
+    public String createUser(String username)
+    {
         User user = userService.createUser(username);
         Session session = userToSession.map(user);
         currentSession.set(session);
-        return textUI.success( "User %s created and logged in successfully.", username);
+        return textUI.success("User %s created and logged in successfully.", username);
     }
 
-    @ShellMethod(key = "login", value = "Log in as an existing user")
-    public String login(@ShellOption String username) {
+    @Command(command = "login", description = "Log in as an existing user")
+    public String login(String username)
+    {
         User user = userService.get(username);
         Session session = userToSession.map(user);
         currentSession.set(session);

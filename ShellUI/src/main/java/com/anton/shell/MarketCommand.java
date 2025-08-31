@@ -6,13 +6,11 @@ import com.anton.market.service.MarketService;
 import com.anton.trading.service.PokemonTradingService;
 import com.anton.ui.TextUIInterface;
 import lombok.RequiredArgsConstructor;
-import org.springframework.shell.standard.ShellComponent;
-import org.springframework.shell.standard.ShellMethod;
-import org.springframework.shell.standard.ShellOption;
+import org.springframework.shell.command.annotation.Command;
 
 import java.util.List;
 
-@ShellComponent
+@Command(group = "market", description = "Commands to interact with the market")
 @RequiredArgsConstructor
 public class MarketCommand
 {
@@ -21,7 +19,7 @@ public class MarketCommand
     private final PokemonTradingService pokemonTradingService;
     private final TextUIInterface textUI;
 
-    @ShellMethod(key = "list-markets", value = "list all available markets")
+    @Command(command = "list-markets", description = "list all available markets")
     public String listMarkets()
     {
         return textUI.list(
@@ -31,8 +29,8 @@ public class MarketCommand
             "No markets available.");
     }
 
-    @ShellMethod(key = "available-stocks-for-a-market", value = "list all available stocks in the market")
-    public String availableStocksForMarket(@ShellOption String name)
+    @Command(command = "available-stocks-for-a-market", description = "list all available stocks in the market")
+    public String availableStocksForMarket(String name)
     {
         List<PokemonStock> result = pokemonTradingService.availableStocksForMarket(name);
         return textUI.list(
@@ -43,8 +41,8 @@ public class MarketCommand
             );
     }
 
-    @ShellMethod(key = "buy-pokemon", value = "buy an item from the market")
-    public String buyPokemon(@ShellOption String marketName, @ShellOption String itemName, @ShellOption int quantity)
+    @Command(command = "buy-pokemon", description = "buy an item from the market")
+    public String buyPokemon(String marketName, String itemName, int quantity)
     {
 
         PokemonStock stock = pokemonTradingService.buyItemFromMarket(marketName, itemName, quantity);
