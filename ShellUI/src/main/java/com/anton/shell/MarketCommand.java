@@ -37,7 +37,7 @@ public class MarketCommand
             result,
             ps -> String.format("Pokemon: %s (ID: %d), Quantity: %d", ps.pokemon().getName(), ps.pokemon().getId(), ps.quantity()),
             "Available Stocks in Market: " + name,
-            "No available stocks in this market."
+            "No available stocks in this market for: " + name
             );
     }
 

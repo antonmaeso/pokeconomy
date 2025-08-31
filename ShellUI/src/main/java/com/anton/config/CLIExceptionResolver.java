@@ -16,7 +16,6 @@ public class CLIExceptionResolver implements CommandExceptionResolver {
         } else if (ex instanceof RuntimeException e) {
             return CommandHandlingResult.of("An error occurred: " + e.getMessage() + "\n");
         }
-        // Not handled here—let others try
         return null;
     }
 }

@@ -8,7 +8,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -17,14 +20,12 @@ import jakarta.persistence.OneToMany;
 @AllArgsConstructor
 public class Portfolio
 {
-    @jakarta.persistence.Id
-    @jakarta.persistence.GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = jakarta.persistence.GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "userId", nullable = false, unique = true)
     private Long userId;
-
-//    @OneToMany(mappedBy = "portfolio", cascade = CascadeType.ALL, orphanRemoval = true)
-//    private Set<PortfolioEntry> entries = new HashSet<>();
 
     public Portfolio (Long userId) {
         this.userId = userId;
