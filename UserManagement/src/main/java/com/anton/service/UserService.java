@@ -14,6 +14,10 @@ public class UserService implements UserServiceInterface
     private final UserRepository userRepository;
 
     public User createUser(String username){
+        if(username == null || username.isEmpty()) {
+            throw new UserLoginException("Username cannot be null or "
+                + "empty");
+        }
         if(userRepository.findByUsername(username).isPresent()){
             throw new UserLoginException("User already exists: " + username);
         }

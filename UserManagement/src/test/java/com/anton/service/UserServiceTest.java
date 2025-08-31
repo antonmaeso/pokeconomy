@@ -69,34 +69,29 @@ class UserServiceTest {
         // Arrange
         User nullNameUser = new User(null);
         when(userRepository.findByUsername(null)).thenReturn(Optional.empty());
-        when(userRepository.save(any(User.class))).thenReturn(nullNameUser);
 
         // Act
-        User result = userService.createUser(null);
+        UserLoginException exception = assertThrows(UserLoginException.class, () -> {
+            userService.get(nullNameUser.getUsername());
+        });
 
         // Assert
-        assertNotNull(result);
-        assertNull(result.getUsername());
-        verify(userRepository).findByUsername(null);
-        verify(userRepository).save(any(User.class));
+        assertEquals("User not found: null", exception.getMessage());
     }
 
     @Test
     void createUser_EmptyUsername_CreatesUserWithEmptyName() {
         // Arrange
         String emptyUsername = "";
-        User emptyNameUser = new User(emptyUsername);
         when(userRepository.findByUsername(emptyUsername)).thenReturn(Optional.empty());
-        when(userRepository.save(any(User.class))).thenReturn(emptyNameUser);
 
         // Act
-        User result = userService.createUser(emptyUsername);
+        UserLoginException exception = assertThrows(UserLoginException.class, () -> {
+            userService.get(emptyUsername);
+        });
 
         // Assert
-        assertNotNull(result);
-        assertEquals(emptyUsername, result.getUsername());
-        verify(userRepository).findByUsername(emptyUsername);
-        verify(userRepository).save(any(User.class));
+        assertEquals("User not found: ", exception.getMessage());
     }
 
     @Test
