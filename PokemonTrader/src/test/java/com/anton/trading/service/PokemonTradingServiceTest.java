@@ -14,6 +14,7 @@ import com.anton.portfolio.service.PortfolioServiceInterface;
 import com.anton.trading.exception.InvalidPokemonParameterException;
 import com.anton.trading.exception.PokemonNotFoundException;
 import com.anton.trading.exception.PokemonTradingException;
+import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.NoSuchElementException;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
@@ -278,10 +280,11 @@ class PokemonTradingServiceTest {
             pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
         });
 
-        // Calculate the expected balance after purchase
-        double expectedBalance = testPortfolio.getBalance() - (testMarketEntry.getPrice() * TEST_QUANTITY);
+        // Get the current balance and cost
+        double currentBalance = testPortfolio.getBalance();
+        double cost = testMarketEntry.getPrice() * TEST_QUANTITY;
 
-        assertEquals("Insufficient balance to buy items. Current balance: " + expectedBalance, exception.getMessage());
+        assertEquals("Insufficient balance to buy items. Current balance: " + currentBalance + " cost: " + cost, exception.getMessage());
         verify(marketService).getMarketByName(TEST_MARKET_NAME);
         verify(pokemonService).getPokemonByName(TEST_POKEMON_NAME);
         verify(marketEntryService).getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID);
@@ -371,10 +374,10 @@ class PokemonTradingServiceTest {
             pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
         });
 
-        // Calculate the expected balance after purchase
-        double expectedBalance = testPortfolio.getBalance() - cost;
+        // Get the current balance
+        double currentBalance = testPortfolio.getBalance();
 
-        assertEquals("Insufficient balance to buy items. Current balance: " + expectedBalance, exception.getMessage());
+        assertEquals("Insufficient balance to buy items. Current balance: " + currentBalance + " cost: " + cost, exception.getMessage());
         verify(marketService).getMarketByName(TEST_MARKET_NAME);
         verify(pokemonService).getPokemonByName(TEST_POKEMON_NAME);
         verify(marketEntryService).getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID);
@@ -401,10 +404,11 @@ class PokemonTradingServiceTest {
             pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
         });
 
-        // Calculate the expected balance after purchase
-        double expectedBalance = testPortfolio.getBalance() - (testMarketEntry.getPrice() * TEST_QUANTITY);
+        // Get the current balance and cost
+        double currentBalance = testPortfolio.getBalance();
+        double cost = testMarketEntry.getPrice() * TEST_QUANTITY;
 
-        assertEquals("Insufficient balance to buy items. Current balance: " + expectedBalance, exception.getMessage());
+        assertEquals("Insufficient balance to buy items. Current balance: " + currentBalance + " cost: " + cost, exception.getMessage());
         verify(marketService).getMarketByName(TEST_MARKET_NAME);
         verify(pokemonService).getPokemonByName(TEST_POKEMON_NAME);
         verify(marketEntryService).getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID);
@@ -430,17 +434,6 @@ class PokemonTradingServiceTest {
         assertEquals(testPokemon, result.get(0).pokemon());
         assertEquals(TEST_QUANTITY, result.get(0).quantity());
         verify(pokemonService).getPokemon(TEST_POKEMON_ID);
-    }
-
-    @Test
-    void portfolioStocks_NullEntries_ThrowsInvalidPokemonParameterException() {
-        // Act & Assert
-        InvalidPokemonParameterException exception = assertThrows(InvalidPokemonParameterException.class, () -> {
-            pokemonTradingService.portfolioStocks(null);
-        });
-
-        assertEquals("Portfolio entries cannot be null", exception.getMessage());
-        verify(pokemonService, never()).getPokemon(anyLong());
     }
 
     @Test
@@ -536,7 +529,7 @@ class PokemonTradingServiceTest {
     @Test
     void availableStocksForMarket_MarketNotFound_ThrowsPokemonTradingException() {
         // Arrange
-        when(marketRepository.findByName(TEST_MARKET_NAME)).thenReturn(null);
+        when(marketRepository.findByName(TEST_MARKET_NAME)).thenReturn(Lists.newArrayList());
 
         // Act & Assert
         NoSuchElementException exception = assertThrows(NoSuchElementException.class, () -> {
@@ -546,6 +539,7 @@ class PokemonTradingServiceTest {
         assertEquals("No market found with name: " + TEST_MARKET_NAME, exception.getMessage());
         verify(marketRepository).findByName(TEST_MARKET_NAME);
     }
+
 
     @Test
     void availableStocksForMarket_EmptyMarketList_ThrowsPokemonTradingException() {

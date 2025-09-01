@@ -26,3 +26,14 @@
 1756669351105:create-user Anton
 1756669359646:available-stocks-for-a-market Kanto_Market
 1756669437908:buy-pokemon Pikachu 20
+1756742166806:create-user Anton
+1756742177351:available-stocks-for-a-market Kanto_Market
+1756742193998:buy-pokemon Pikachu 20
+1756742229145:stacktrace
+1756751937906:create-user Anton1
+1756751952508:create-user A
+1756754285972:login Anton1
+1756754293227:view-portfolio
+1756754309178:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 9
+1756754684181:login Anton1
+1756754690078:buy-pokemon --marketName Kanto_Market --itemName Bulbasaur --quantity 9

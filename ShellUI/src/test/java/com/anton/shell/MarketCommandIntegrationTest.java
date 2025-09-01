@@ -116,4 +116,26 @@ class MarketCommandIntegrationTest {
 
         assertThat(ex).hasMessageContaining("No market found with name: " + nonExistentMarket);
     }
+
+    @Test
+    void helpBuyPokemon_shouldReturnHelpText() {
+        String result = marketCommand.helpBuyPokemon();
+
+        assertThat(result).contains("How to buy a Pokemon:");
+
+        // Check for prerequisites section
+        assertThat(result).contains("Prerequisites:");
+        assertThat(result).contains("You must be logged in");
+        assertThat(result).contains("user create-user <username>");
+        assertThat(result).contains("user login <username>");
+        assertThat(result).contains("You must have a portfolio");
+        assertThat(result).contains("portfolio create-portfolio");
+
+        // Check for buying process section
+        assertThat(result).contains("Buying process:");
+        assertThat(result).contains("market list-markets");
+        assertThat(result).contains("market available-stocks-for-a-market <market-name>");
+        assertThat(result).contains("market buy-pokemon <market-name> <pokemon-name> <quantity>");
+        assertThat(result).contains("portfolio view-portfolio");
+    }
 }

@@ -133,4 +133,31 @@ class MarketCommandUnitTest {
 
         assertThat(result).isEqualTo("Successfully bought 3 of Pikachu (ID: 1) price per unit 100.00 from market Kanto Market.");
     }
+
+    @Test
+    void helpBuyPokemon_returnsHelpText() {
+        // Arrange
+        MarketCommand cmd = new MarketCommand(marketService, pokemonTradingService, textUI);
+
+        // Act
+        String result = cmd.helpBuyPokemon();
+
+        // Assert
+        assertThat(result).contains("How to buy a Pokemon:");
+
+        // Check for prerequisites section
+        assertThat(result).contains("Prerequisites:");
+        assertThat(result).contains("You must be logged in");
+        assertThat(result).contains("user create-user <username>");
+        assertThat(result).contains("user login <username>");
+        assertThat(result).contains("You must have a portfolio");
+        assertThat(result).contains("portfolio create-portfolio");
+
+        // Check for buying process section
+        assertThat(result).contains("Buying process:");
+        assertThat(result).contains("market list-markets");
+        assertThat(result).contains("market available-stocks-for-a-market <market-name>");
+        assertThat(result).contains("market buy-pokemon <market-name> <pokemon-name> <quantity>");
+        assertThat(result).contains("portfolio view-portfolio");
+    }
 }
