@@ -7,4 +7,6 @@ public interface PortfolioServiceInterface
     Portfolio getCurrentUserPortfolio();
 
     Portfolio createPortfolioForUser(Long userId);
+
+    Portfolio updateBalance(Portfolio portfolio, double newBalance);
 }

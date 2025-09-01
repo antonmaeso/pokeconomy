@@ -38,7 +38,16 @@ public class PortfolioService implements PortfolioServiceInterface
         if (!currentSession.isPresent()) {
             throw new UserNotFoundException("User not found: " + userId);
         }
-        return portfolioRepository.save(new Portfolio(userId));
+        return portfolioRepository.save(new Portfolio(userId, 100.00));
+    }
+
+    @Override
+    public Portfolio updateBalance(Portfolio portfolio, double newBalance) {
+        if (portfolio == null) {
+            throw new PortfolioNotFoundException("Portfolio cannot be null");
+        }
+        portfolio.setBalance(newBalance);
+        return portfolioRepository.save(portfolio);
     }
 
 }

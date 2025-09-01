@@ -27,8 +27,12 @@ public class Portfolio
     @Column(name = "userId", nullable = false, unique = true)
     private Long userId;
 
-    public Portfolio (Long userId) {
+    @Column(name = "balance", nullable = false)
+    private Double balance;
+
+    public Portfolio (Long userId, Double balance) {
         this.userId = userId;
+        this.balance = balance;
     }
 
 }

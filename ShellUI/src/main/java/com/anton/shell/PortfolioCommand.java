@@ -33,15 +33,15 @@ public class PortfolioCommand
         Portfolio portfolio = portfolioService.getCurrentUserPortfolio();
         List<PortfolioEntry> portfolioEntries = portfolioEntryService.getPortfolioEntries(portfolio);
         List<PokemonStock> pokemonPortfolio = pokemonTradingService.portfolioStocks(portfolioEntries);
-
+        Double balance = portfolio.getBalance();
         return textUI.list(
             pokemonPortfolio,
             ps -> String.format(
                 "Pokemon: %s (ID: %d), Quantity: %d",
                 ps.pokemon().getName(), ps.pokemon().getId(), ps.quantity()
             ),
-            "Your Portfolio",
-            "Your portfolio is empty."
+            "Your Portfolio (Balance: " + balance + ")",
+            "Your portfolio is empty (Balance: " + balance + ")\""
         );
     }
 

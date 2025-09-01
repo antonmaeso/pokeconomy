@@ -96,7 +96,7 @@ class PortfolioCommandIntegrationTest {
 
     @Test
     void viewPortfolio_shouldReturnPortfolioContents_whenPortfolioExists() {
-        Portfolio portfolio = new Portfolio(testUser.getId());
+        Portfolio portfolio = new Portfolio(testUser.getId(), 100.00);
         portfolioRepository.save(portfolio);
 
         String result = portfolioCommand.viewPortfolio();
@@ -116,7 +116,7 @@ class PortfolioCommandIntegrationTest {
     @Test
     void createPortfolio_shouldThrow_whenPortfolioAlreadyExists() {
         // Create a portfolio first
-        Portfolio portfolio = new Portfolio(testUser.getId());
+        Portfolio portfolio = new Portfolio(testUser.getId(), 100.00);
         portfolioRepository.save(portfolio);
 
         var ex = assertThrows(PortfolioAlreadyExistsException.class,

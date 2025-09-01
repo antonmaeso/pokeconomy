@@ -19,10 +19,8 @@ import org.springframework.stereotype.Service;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 import jakarta.transaction.Transactional;
@@ -77,7 +75,17 @@ public class PokemonTradingService implements TradingService
         Portfolio portfolio = Optional.ofNullable(portfolioService.getCurrentUserPortfolio())
             .orElseThrow(() -> new PokemonTradingException("Current user portfolio not found"));
 
+        double currentBalance = portfolio.getBalance() - (entry.getPrice() * quantity);
+
+        if (currentBalance <= 0) {
+            throw new PokemonTradingException("Insufficient balance to buy items. Current balance: "
+                + portfolio.getBalance() + " cost of items: " + (entry.getPrice() * quantity));
+        }
+
         portfolioEntryService.addToPortfolio(portfolio, pokemon.getId(), quantity);
+
+        // Update the balance after the purchase
+        portfolioService.updateBalance(portfolio, currentBalance);
 
         return new PokemonStock(pokemon, quantity, entry.getPrice());
     }

@@ -48,6 +48,7 @@ class PortfolioCommandUnitTest {
         // Arrange
         Portfolio portfolio = new Portfolio();
         portfolio.setId(1L);
+        portfolio.setBalance(1000.0);
 
         List<PortfolioEntry> entries = List.of(
             new PortfolioEntry(portfolio, 1L, 5),
@@ -65,7 +66,7 @@ class PortfolioCommandUnitTest {
         when(textUI.list(
             eq(stocks),
             any(),
-            eq("Your Portfolio"),
+            eq("Your Portfolio (Balance: 1000.0)"),
             eq("Your portfolio is empty.")
         )).thenReturn("Pokemon: Pikachu (ID: 1), Quantity: 5\nPokemon: Charizard (ID: 2), Quantity: 2");
 
@@ -82,7 +83,7 @@ class PortfolioCommandUnitTest {
         verify(textUI).list(
             eq(stocks),
             any(),
-            eq("Your Portfolio"),
+            eq("Your Portfolio (Balance: 1000.0)"),
             eq("Your portfolio is empty.")
         );
 
