@@ -75,17 +75,20 @@ public class PokemonTradingService implements TradingService
         Portfolio portfolio = Optional.ofNullable(portfolioService.getCurrentUserPortfolio())
             .orElseThrow(() -> new PokemonTradingException("Current user portfolio not found"));
 
-        double currentBalance = portfolio.getBalance() - (entry.getPrice() * quantity);
+        double cost = entry.getPrice() * quantity;
+        double currentBalance = portfolio.getBalance();
 
-        if (currentBalance <= 0) {
+        if (currentBalance < cost) {
             throw new PokemonTradingException("Insufficient balance to buy items. Current balance: "
-                + portfolio.getBalance() + " cost of items: " + (entry.getPrice() * quantity));
+                + (currentBalance - cost));
         }
+
+        double newBalance = currentBalance - cost;
 
         portfolioEntryService.addToPortfolio(portfolio, pokemon.getId(), quantity);
 
         // Update the balance after the purchase
-        portfolioService.updateBalance(portfolio, currentBalance);
+        portfolioService.updateBalance(portfolio, newBalance);
 
         return new PokemonStock(pokemon, quantity, entry.getPrice());
     }

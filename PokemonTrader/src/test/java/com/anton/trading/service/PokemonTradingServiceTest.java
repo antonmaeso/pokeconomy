@@ -17,6 +17,8 @@ import com.anton.trading.exception.PokemonTradingException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -53,6 +55,9 @@ class PokemonTradingServiceTest {
 
     @InjectMocks
     private PokemonTradingService pokemonTradingService;
+
+    @Captor
+    private ArgumentCaptor<Double> doubleCaptor;
 
     private Pokemon testPokemon;
     private Market testMarket;
@@ -275,6 +280,129 @@ class PokemonTradingServiceTest {
         // Arrange
         // Set a very low balance that won't be enough for the purchase
         testPortfolio.setBalance(10.0);
+
+        when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(testMarket);
+        when(pokemonService.getPokemonByName(TEST_POKEMON_NAME)).thenReturn(testPokemon);
+        when(marketEntryService.getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID)).thenReturn(testMarketEntry);
+        when(portfolioService.getCurrentUserPortfolio()).thenReturn(testPortfolio);
+        doNothing().when(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+
+        // Act & Assert
+        PokemonTradingException exception = assertThrows(PokemonTradingException.class, () -> {
+            pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
+        });
+
+        // Calculate the expected balance after purchase
+        double expectedBalance = testPortfolio.getBalance() - (testMarketEntry.getPrice() * TEST_QUANTITY);
+
+        assertEquals("Insufficient balance to buy items. Current balance: " + expectedBalance, exception.getMessage());
+        verify(marketService).getMarketByName(TEST_MARKET_NAME);
+        verify(pokemonService).getPokemonByName(TEST_POKEMON_NAME);
+        verify(marketEntryService).getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID);
+        verify(portfolioService).getCurrentUserPortfolio();
+        verify(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+        verify(portfolioEntryService, never()).addToPortfolio(any(), anyLong(), anyInt());
+        verify(portfolioService, never()).updateBalance(any(), anyDouble());
+    }
+
+    @Test
+    void buyItemFromMarket_BalanceExactlyEqualToCost_Success() {
+        // Arrange
+        // Set balance exactly equal to the cost of the purchase
+        double cost = testMarketEntry.getPrice() * TEST_QUANTITY;
+        testPortfolio.setBalance(cost);
+
+        when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(testMarket);
+        when(pokemonService.getPokemonByName(TEST_POKEMON_NAME)).thenReturn(testPokemon);
+        when(marketEntryService.getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID)).thenReturn(testMarketEntry);
+        when(portfolioService.getCurrentUserPortfolio()).thenReturn(testPortfolio);
+        doNothing().when(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+        doNothing().when(portfolioEntryService).addToPortfolio(testPortfolio, TEST_POKEMON_ID, TEST_QUANTITY);
+        when(portfolioService.updateBalance(eq(testPortfolio), anyDouble())).thenReturn(testPortfolio);
+
+        // Act
+        PokemonStock result = pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(testPokemon, result.pokemon());
+        assertEquals(TEST_QUANTITY, result.quantity());
+
+        // Verify that updateBalance was called with the correct parameters
+        double expectedNewBalance = 0.0; // Balance should be 0 after purchase
+        verify(portfolioService).updateBalance(testPortfolio, expectedNewBalance);
+    }
+
+    @Test
+    void buyItemFromMarket_BalanceSlightlyMoreThanCost_Success() {
+        // Arrange
+        // Set balance slightly more than the cost of the purchase
+        double cost = testMarketEntry.getPrice() * TEST_QUANTITY;
+        double smallExtraAmount = 0.01;
+        testPortfolio.setBalance(cost + smallExtraAmount);
+
+        when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(testMarket);
+        when(pokemonService.getPokemonByName(TEST_POKEMON_NAME)).thenReturn(testPokemon);
+        when(marketEntryService.getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID)).thenReturn(testMarketEntry);
+        when(portfolioService.getCurrentUserPortfolio()).thenReturn(testPortfolio);
+        doNothing().when(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+        doNothing().when(portfolioEntryService).addToPortfolio(testPortfolio, TEST_POKEMON_ID, TEST_QUANTITY);
+        when(portfolioService.updateBalance(eq(testPortfolio), anyDouble())).thenReturn(testPortfolio);
+
+        // Act
+        PokemonStock result = pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
+
+        // Assert
+        assertNotNull(result);
+        assertEquals(testPokemon, result.pokemon());
+        assertEquals(TEST_QUANTITY, result.quantity());
+
+        // Verify that updateBalance was called with the correct parameters
+        verify(portfolioService).updateBalance(eq(testPortfolio), doubleCaptor.capture());
+
+        // Check that the captured value is close to the expected value
+        double capturedValue = doubleCaptor.getValue();
+        assertTrue(Math.abs(capturedValue - smallExtraAmount) < 0.0001,
+                "Expected balance close to " + smallExtraAmount + " but was " + capturedValue);
+    }
+
+    @Test
+    void buyItemFromMarket_BalanceSlightlyLessThanCost_ThrowsPokemonTradingException() {
+        // Arrange
+        // Set balance slightly less than the cost of the purchase
+        double cost = testMarketEntry.getPrice() * TEST_QUANTITY;
+        double smallShortage = 0.01;
+        testPortfolio.setBalance(cost - smallShortage);
+
+        when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(testMarket);
+        when(pokemonService.getPokemonByName(TEST_POKEMON_NAME)).thenReturn(testPokemon);
+        when(marketEntryService.getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID)).thenReturn(testMarketEntry);
+        when(portfolioService.getCurrentUserPortfolio()).thenReturn(testPortfolio);
+        doNothing().when(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+
+        // Act & Assert
+        PokemonTradingException exception = assertThrows(PokemonTradingException.class, () -> {
+            pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
+        });
+
+        // Calculate the expected balance after purchase
+        double expectedBalance = testPortfolio.getBalance() - cost;
+
+        assertEquals("Insufficient balance to buy items. Current balance: " + expectedBalance, exception.getMessage());
+        verify(marketService).getMarketByName(TEST_MARKET_NAME);
+        verify(pokemonService).getPokemonByName(TEST_POKEMON_NAME);
+        verify(marketEntryService).getMarketEntriesForPokemon(testMarket, TEST_POKEMON_ID);
+        verify(portfolioService).getCurrentUserPortfolio();
+        verify(marketEntryService).sellMarketEntry(testMarketEntry, TEST_QUANTITY);
+        verify(portfolioEntryService, never()).addToPortfolio(any(), anyLong(), anyInt());
+        verify(portfolioService, never()).updateBalance(any(), anyDouble());
+    }
+
+    @Test
+    void buyItemFromMarket_ZeroBalance_ThrowsPokemonTradingException() {
+        // Arrange
+        // Set balance to zero
+        testPortfolio.setBalance(0.0);
 
         when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(testMarket);
         when(pokemonService.getPokemonByName(TEST_POKEMON_NAME)).thenReturn(testPokemon);
