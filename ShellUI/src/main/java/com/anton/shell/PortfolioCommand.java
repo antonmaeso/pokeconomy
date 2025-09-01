@@ -41,7 +41,7 @@ public class PortfolioCommand
                 ps.pokemon().getName(), ps.pokemon().getId(), ps.quantity()
             ),
             "Your Portfolio (Balance: " + balance + ")",
-            "Your portfolio is empty (Balance: " + balance + ")\""
+            "Your portfolio is empty (Balance: " + balance + ")"
         );
     }
 

@@ -101,7 +101,7 @@ class PortfolioCommandIntegrationTest {
 
         String result = portfolioCommand.viewPortfolio();
 
-        assertThat(result).contains("Your portfolio is empty.");
+        assertThat(result).contains("Your portfolio is empty (Balance: 100.0)");
     }
 
     @Test

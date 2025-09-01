@@ -67,7 +67,7 @@ class PortfolioCommandUnitTest {
             eq(stocks),
             any(),
             eq("Your Portfolio (Balance: 1000.0)"),
-            eq("Your portfolio is empty.")
+            eq("Your portfolio is empty (Balance: 1000.0)")
         )).thenReturn("Pokemon: Pikachu (ID: 1), Quantity: 5\nPokemon: Charizard (ID: 2), Quantity: 2");
 
         PortfolioCommand cmd = new PortfolioCommand(portfolioService, portfolioEntryService, userService, 
@@ -84,7 +84,7 @@ class PortfolioCommandUnitTest {
             eq(stocks),
             any(),
             eq("Your Portfolio (Balance: 1000.0)"),
-            eq("Your portfolio is empty.")
+            eq("Your portfolio is empty (Balance: 1000.0)")
         );
 
         assertThat(result).isEqualTo("Pokemon: Pikachu (ID: 1), Quantity: 5\nPokemon: Charizard (ID: 2), Quantity: 2");

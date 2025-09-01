@@ -201,20 +201,6 @@ class PokemonTradingServiceTest {
         verify(marketService, never()).getMarketByName(any());
     }
 
-    @Test
-    void buyItemFromMarket_NullMarket_ThrowsPokemonTradingException() {
-        // Arrange
-        when(marketService.getMarketByName(TEST_MARKET_NAME)).thenReturn(null);
-
-        // Act & Assert
-        PokemonTradingException exception = assertThrows(PokemonTradingException.class, () -> {
-            pokemonTradingService.buyItemFromMarket(TEST_MARKET_NAME, TEST_POKEMON_NAME, TEST_QUANTITY);
-        });
-
-        assertEquals("Market not found: " + TEST_MARKET_NAME, exception.getMessage());
-        verify(marketService).getMarketByName(TEST_MARKET_NAME);
-        verify(pokemonService, never()).getPokemonByName(any());
-    }
 
     @Test
     void buyItemFromMarket_PokemonNotFound_ThrowsPokemonNotFoundException() {
