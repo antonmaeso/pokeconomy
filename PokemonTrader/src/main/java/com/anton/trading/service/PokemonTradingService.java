@@ -60,8 +60,10 @@ public class PokemonTradingService implements TradingService
             throw new InvalidPokemonParameterException("Quantity must be greater than zero: " + quantity);
         }
 
-        Market market = Optional.ofNullable(marketService.getMarketByName(marketName))
-            .orElseThrow(() -> new PokemonTradingException("Market not found: " + marketName));
+        Market market = marketService.getMarketByName(marketName);
+        if (market == null) {
+            throw new PokemonTradingException("Market not found: " + marketName);
+        }
 
         Pokemon pokemon = pokemonService.getPokemonByName(itemName); // throws PokemonNotFoundException if missing
 
@@ -77,7 +79,7 @@ public class PokemonTradingService implements TradingService
 
         portfolioEntryService.addToPortfolio(portfolio, pokemon.getId(), quantity);
 
-        return new PokemonStock(pokemon, quantity);
+        return new PokemonStock(pokemon, quantity, entry.getPrice());
     }
 
     /**
@@ -98,13 +100,7 @@ public class PokemonTradingService implements TradingService
                 return Collections.emptyList();
             }
 
-            Map<Long, Integer> totals = StreamSupport.stream(entries.spliterator(), false)
-                .filter(entry -> entry != null) // Filter out null entries
-                .collect(Collectors.groupingBy(
-                    PortfolioEntry::getItemKey,
-                    Collectors.summingInt(PortfolioEntry::getQuantity)));
-
-            return getPokemonStocks(totals);
+            return getPokemonPortfolioStocks(entries);
         } catch (Exception e) {
             if (e instanceof InvalidPokemonParameterException || e instanceof PokemonTradingException) {
                 throw e;
@@ -127,38 +123,47 @@ public class PokemonTradingService implements TradingService
             throw new InvalidPokemonParameterException("Market name cannot be null or empty");
         }
 
-        try {
-            Iterable<MarketEntry> entries = getAvailableStocks(name);
-
-            // Check if entries is empty
-            if (!entries.iterator().hasNext()) {
-                return Collections.emptyList();
-            }
-
-            Map<Long, Integer> totals = StreamSupport.stream(entries.spliterator(), false)
-                .filter(Objects::nonNull) // Filter out null entries
-                .collect(Collectors.groupingBy(
-                    MarketEntry::getItemKey,
-                    Collectors.summingInt(MarketEntry::getQuantity)));
-
-            return getPokemonStocks(totals);
-        } catch (Exception e) {
-            if (e instanceof InvalidPokemonParameterException || e instanceof PokemonTradingException) {
-                throw e;
-            }
-            throw new PokemonTradingException("Error retrieving available stocks for market: " + e.getMessage());
+        List<Market> markets = marketRepository.findByName(name);
+        if (markets == null || markets.isEmpty()) {
+            throw new java.util.NoSuchElementException("No market found with name: " + name);
         }
+
+        Market market = markets.get(0);
+        Iterable<MarketEntry> entries = marketEntryService.getMarketEntries(market);
+
+        // Check if entries is empty
+        if (!entries.iterator().hasNext()) {
+            return Collections.emptyList();
+        }
+
+        return getPokemonStocks(entries);
     }
 
-    private List<PokemonStock> getPokemonStocks(Map<Long, Integer> totals)
+    private List<PokemonStock> getPokemonStocks(Iterable<MarketEntry> entries)
     {
-        return totals.entrySet().stream()
+        return StreamSupport.stream(entries.spliterator(), false)
+            .filter(Objects::nonNull)
             .map(e -> {
                 try {
-                    Pokemon p = pokemonService.getPokemon(e.getKey());
-                    return new PokemonStock(p, e.getValue());
+                    Pokemon p = pokemonService.getPokemon(e.getItemKey());
+                    return new PokemonStock(p, e.getQuantity(), e.getPrice());
                 } catch (PokemonNotFoundException ex) {
-                    throw new PokemonTradingException("Unknown Pokémon for itemKey: " + e.getKey());
+                    throw new PokemonTradingException("Unknown Pokémon for itemKey: " + e.getItemKey());
+                }
+            })
+            .toList();
+    }
+
+    private List<PokemonStock> getPokemonPortfolioStocks(Iterable<PortfolioEntry> entries)
+    {
+        return StreamSupport.stream(entries.spliterator(), false)
+            .filter(Objects::nonNull)
+            .map(e -> {
+                try {
+                    Pokemon p = pokemonService.getPokemon(e.getItemKey());
+                    return new PokemonStock(p, e.getQuantity(), 100);
+                } catch (PokemonNotFoundException ex) {
+                    throw new PokemonTradingException("Unknown Pokémon for itemKey: " + e.getItemKey());
                 }
             })
             .toList();
@@ -178,9 +183,12 @@ public class PokemonTradingService implements TradingService
                 .filter(list -> !list.isEmpty())
                 .flatMap(list -> list.stream().findFirst())
                 .map(marketEntryService::getMarketEntries)
-                .orElseThrow(() -> new PokemonTradingException("No market found with name: " + name));
+                .orElseThrow(() -> new java.util.NoSuchElementException("No market found with name: " + name));
         } catch (Exception e) {
             if (e instanceof PokemonTradingException) {
+                throw e;
+            }
+            if (e instanceof java.util.NoSuchElementException) {
                 throw e;
             }
             throw new PokemonTradingException("Error getting available stocks: " + e.getMessage());

@@ -17,7 +17,7 @@ public class MarketEntryService
 {
     private final MarketEntryRepository marketEntryRepository;
 
-    public void populateMarket(Market market, long itemid, int itemsCount)
+    public void populateMarket(Market market, long itemid, int itemsCount, double priceForItem)
     {
         if (market == null) {
             throw new MarketEntryException("Market cannot be null");
@@ -28,7 +28,10 @@ public class MarketEntryService
         if (itemsCount <= 0) {
             throw new MarketEntryException("Items count must be greater than zero");
         }
-        MarketEntry marketEntry = new MarketEntry(market, itemid, itemsCount);
+        if (priceForItem <= 0) {
+            throw new MarketEntryException("Price must be greater than zero");
+        }
+        MarketEntry marketEntry = new MarketEntry(market, itemid, itemsCount, priceForItem);
         marketEntryRepository.save(marketEntry);
     }
 

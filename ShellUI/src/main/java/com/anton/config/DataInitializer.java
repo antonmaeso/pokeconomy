@@ -23,10 +23,8 @@ public class DataInitializer {
     public CommandLineRunner initDatabase(PokemonRepository pokemonRepository, MarketService marketService,
         MarketEntryService marketEntryService) {
         return args -> {
-            // Initialize Pokemon if needed
             if (pokemonRepository.count() == 0) {
                 log.info("Initializing Pokemon");
-                // Add some sample Pokemon
                 Pokemon pikachu = new Pokemon("Pikachu", "Electric", 25);
                 Pokemon charizard = new Pokemon("Charizard", "Fire/Flying", 36);
                 Pokemon bulbasaur = new Pokemon("Bulbasaur", "Grass/Poison", 5);
@@ -41,11 +39,11 @@ public class DataInitializer {
 
                 Market market = marketService.createMarket(new Market("Kanto_Market"));
 
-                marketEntryService.populateMarket(market, pikachu.getId(), 100);
-                marketEntryService.populateMarket(market, charizard.getId(), 50);
-                marketEntryService.populateMarket(market, bulbasaur.getId(), 200);
-                marketEntryService.populateMarket(market, squrtle.getId(), 200);
-                marketEntryService.populateMarket(market, mewtwo.getId(), 5);
+                marketEntryService.populateMarket(market, pikachu.getId(), 100, 10.0);
+                marketEntryService.populateMarket(market, charizard.getId(), 50, 50.0);
+                marketEntryService.populateMarket(market, bulbasaur.getId(), 200, 5.0);
+                marketEntryService.populateMarket(market, squrtle.getId(), 200, 5.0);
+                marketEntryService.populateMarket(market, mewtwo.getId(), 5, 500.0);
 
 
                 log.info("Initialized Pokemon");

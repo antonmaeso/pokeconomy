@@ -19,7 +19,7 @@ public class UserCommand
     private final UserToSession userToSession;
     private final TextUIInterface textUI;
 
-    @Command(command = "create-user", description = "Create a new user and log in")
+    @Command(description = "Create a new user and log in")
     public String createUser(String username)
     {
         User user = userService.createUser(username);
@@ -28,7 +28,7 @@ public class UserCommand
         return textUI.success("User %s created and logged in successfully.", username);
     }
 
-    @Command(command = "login", description = "Log in as an existing user")
+    @Command(description = "Log in as an existing user")
     public String login(String username)
     {
         User user = userService.get(username);

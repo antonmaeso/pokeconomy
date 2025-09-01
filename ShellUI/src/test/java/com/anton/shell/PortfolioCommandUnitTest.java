@@ -55,8 +55,8 @@ class PortfolioCommandUnitTest {
         );
 
         List<PokemonStock> stocks = List.of(
-            new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 5),
-            new PokemonStock(new com.anton.core.model.Pokemon(2L, "Charizard", "Fire", 50, 0L), 2)
+            new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 5, 100),
+            new PokemonStock(new com.anton.core.model.Pokemon(2L, "Charizard", "Fire", 50, 0L), 2, 100)
         );
 
         when(portfolioService.getCurrentUserPortfolio()).thenReturn(portfolio);

@@ -35,7 +35,9 @@ public class MarketCommand
         List<PokemonStock> result = pokemonTradingService.availableStocksForMarket(name);
         return textUI.list(
             result,
-            ps -> String.format("Pokemon: %s (ID: %d), Quantity: %d", ps.pokemon().getName(), ps.pokemon().getId(), ps.quantity()),
+            ps -> String.format("Pokemon: %s (ID: %d), Quantity: %d, pricePerUnit %.2f", ps.pokemon().getName(),
+                ps.pokemon().getId(),
+                ps.quantity(), ps.pricePerUnit()),
             "Available Stocks in Market: " + name,
             "No available stocks in this market for: " + name
             );
@@ -46,10 +48,11 @@ public class MarketCommand
     {
 
         PokemonStock stock = pokemonTradingService.buyItemFromMarket(marketName, itemName, quantity);
-        return textUI.success("Successfully bought %d of %s (ID: %d) from market %s.",
+        return textUI.success("Successfully bought %d of %s (ID: %d) price per unit %.2f from market %s. ",
             stock.quantity(),
             stock.pokemon().getName(),
             stock.pokemon().getId(),
+            stock.pricePerUnit(),
             marketName);
     }
 

@@ -38,6 +38,6 @@ public class MarketService
         return Optional.ofNullable(marketRepository.findByName(name))
             .filter(list -> !list.isEmpty())
             .map(list -> list.get(0))
-            .orElseThrow(() -> new MarketException("No market found with name: " + name));
+            .orElseThrow(() -> new java.util.NoSuchElementException("No market found with name: " + name));
     }
 }

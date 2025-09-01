@@ -31,10 +31,14 @@ public class MarketEntry {
     @Column(name = "quantity", nullable = false)
     private int quantity;
 
-    public MarketEntry(Market market, long itemKey, int quantity) {
+    @Column(name = "price", nullable = false)
+    private double price;
+
+    public MarketEntry(Market market, long itemKey, int quantity, double price) {
         this.market = market;
         this.itemKey = itemKey;
         this.quantity = quantity;
+        this.price = price;
     }
 
     public String toString() {

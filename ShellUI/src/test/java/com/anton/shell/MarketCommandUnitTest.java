@@ -66,8 +66,8 @@ class MarketCommandUnitTest {
         // Arrange
         String marketName = "Kanto Market";
         List<PokemonStock> stocks = List.of(
-            new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 10),
-            new PokemonStock(new com.anton.core.model.Pokemon(2L, "Charizard", "Fire", 50, 0L), 5)
+            new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 10, 100),
+            new PokemonStock(new com.anton.core.model.Pokemon(2L, "Charizard", "Fire", 50, 0L), 5, 500)
         );
 
         when(pokemonTradingService.availableStocksForMarket(marketName)).thenReturn(stocks);
@@ -102,16 +102,18 @@ class MarketCommandUnitTest {
         String itemName = "Pikachu";
         int quantity = 3;
 
-        PokemonStock stock = new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 3);
+        PokemonStock stock = new PokemonStock(new com.anton.core.model.Pokemon(1L, "Pikachu", "Electric", 10, 0L), 3,
+            100);
 
         when(pokemonTradingService.buyItemFromMarket(marketName, itemName, quantity)).thenReturn(stock);
         when(textUI.success(
-            eq("Successfully bought %d of %s (ID: %d) from market %s."),
+            eq("Successfully bought %d of %s (ID: %d) price per unit %.2f from market %s. "),
             eq(3),
             eq("Pikachu"),
             eq(1L),
+            eq(100.0),
             eq(marketName)
-        )).thenReturn("Successfully bought 3 of Pikachu (ID: 1) from market Kanto Market.");
+        )).thenReturn("Successfully bought 3 of Pikachu (ID: 1) price per unit 100.00 from market Kanto Market.");
 
         MarketCommand cmd = new MarketCommand(marketService, pokemonTradingService, textUI);
 
@@ -121,13 +123,14 @@ class MarketCommandUnitTest {
         // Assert
         verify(pokemonTradingService).buyItemFromMarket(marketName, itemName, quantity);
         verify(textUI).success(
-            eq("Successfully bought %d of %s (ID: %d) from market %s."),
+            eq("Successfully bought %d of %s (ID: %d) price per unit %.2f from market %s. "),
             eq(3),
             eq("Pikachu"),
             eq(1L),
+            eq(100.0),
             eq(marketName)
         );
 
-        assertThat(result).isEqualTo("Successfully bought 3 of Pikachu (ID: 1) from market Kanto Market.");
+        assertThat(result).isEqualTo("Successfully bought 3 of Pikachu (ID: 1) price per unit 100.00 from market Kanto Market.");
     }
 }

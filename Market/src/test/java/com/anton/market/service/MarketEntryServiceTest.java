@@ -33,11 +33,12 @@ class MarketEntryServiceTest {
     private static final String TEST_MARKET_NAME = "testMarket";
     private static final long TEST_ITEM_ID = 1L;
     private static final int TEST_QUANTITY = 10;
+    private static final double TEST_PRICE = 100.0;
 
     @BeforeEach
     void setUp() {
         testMarket = new Market(TEST_MARKET_NAME);
-        testMarketEntry = new MarketEntry(testMarket, TEST_ITEM_ID, TEST_QUANTITY);
+        testMarketEntry = new MarketEntry(testMarket, TEST_ITEM_ID, TEST_QUANTITY, TEST_PRICE);
     }
 
     @Test
@@ -46,7 +47,7 @@ class MarketEntryServiceTest {
         when(marketEntryRepository.save(any(MarketEntry.class))).thenReturn(testMarketEntry);
 
         // Act
-        marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, TEST_QUANTITY);
+        marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, TEST_QUANTITY, TEST_PRICE);
 
         // Assert
         verify(marketEntryRepository).save(any(MarketEntry.class));
@@ -56,7 +57,7 @@ class MarketEntryServiceTest {
     void populateMarket_NullMarket_ThrowsMarketEntryException() {
         // Act & Assert
         MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
-            marketEntryService.populateMarket(null, TEST_ITEM_ID, TEST_QUANTITY);
+            marketEntryService.populateMarket(null, TEST_ITEM_ID, TEST_QUANTITY, TEST_PRICE);
         });
 
         assertEquals("Market cannot be null", exception.getMessage());
@@ -67,7 +68,7 @@ class MarketEntryServiceTest {
     void populateMarket_NegativeItemId_ThrowsMarketEntryException() {
         // Act & Assert
         MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
-            marketEntryService.populateMarket(testMarket, -1L, TEST_QUANTITY);
+            marketEntryService.populateMarket(testMarket, -1L, TEST_QUANTITY, TEST_PRICE);
         });
 
         assertEquals("Item ID cannot be negative", exception.getMessage());
@@ -78,7 +79,7 @@ class MarketEntryServiceTest {
     void populateMarket_ZeroItemsCount_ThrowsMarketEntryException() {
         // Act & Assert
         MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
-            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, 0);
+            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, 0, TEST_PRICE);
         });
 
         assertEquals("Items count must be greater than zero", exception.getMessage());
@@ -89,10 +90,32 @@ class MarketEntryServiceTest {
     void populateMarket_NegativeItemsCount_ThrowsMarketEntryException() {
         // Act & Assert
         MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
-            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, -1);
+            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, -1, TEST_PRICE);
         });
 
         assertEquals("Items count must be greater than zero", exception.getMessage());
+        verify(marketEntryRepository, never()).save(any(MarketEntry.class));
+    }
+
+    @Test
+    void populateMarket_ZeroPrice_ThrowsMarketEntryException() {
+        // Act & Assert
+        MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
+            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, TEST_QUANTITY, 0);
+        });
+
+        assertEquals("Price must be greater than zero", exception.getMessage());
+        verify(marketEntryRepository, never()).save(any(MarketEntry.class));
+    }
+
+    @Test
+    void populateMarket_NegativePrice_ThrowsMarketEntryException() {
+        // Act & Assert
+        MarketEntryException exception = assertThrows(MarketEntryException.class, () -> {
+            marketEntryService.populateMarket(testMarket, TEST_ITEM_ID, TEST_QUANTITY, -1.0);
+        });
+
+        assertEquals("Price must be greater than zero", exception.getMessage());
         verify(marketEntryRepository, never()).save(any(MarketEntry.class));
     }
 

@@ -53,7 +53,7 @@ public class PokemonService
         }
 
         List<Pokemon> allPokemon = pokemonRepository.findAll();
-        if (allPokemon.isEmpty()) {
+        if (allPokemon == null || allPokemon.isEmpty()) {
             throw new PokemonNotFoundException("No Pokemon found in the repository");
         }
 

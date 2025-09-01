@@ -4,8 +4,8 @@
 
 echo "Starting Pokeconomy application..."
 echo "Building the entire project first..."
-./mvn clean install
+./mvnw clean install
 echo "Running ShellUI module..."
-mvn spring-boot:run -pl ShellUI
+./mvnw spring-boot:run -pl ShellUI
 
 echo "Application stopped."
